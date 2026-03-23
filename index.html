@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== PRIMARY SEO ===== -->
+  <title>RocketPool Staking — Decentralized ETH Liquid Staking Protocol</title>
+  <meta name="description" content="RocketPool is the leading decentralized Ethereum staking protocol. Stake ETH and earn rETH rewards. Join 100,000+ stakers earning up to 4.2% APR with RocketPool liquid staking." />
+  <meta name="keywords" content="RocketPool, Rocket Pool, staking, ETH staking, Ethereum staking, liquid staking, rETH, decentralized staking, node operator, DeFi staking, crypto staking, RocketPool staking rewards, RocketPool APR" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="RocketPool Protocol" />
+  <link rel="canonical" href="https://rocketpool.net/" />
+
+  <!-- ===== OPEN GRAPH ===== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RocketPool — #1 Decentralized ETH Staking Protocol" />
+  <meta property="og:description" content="Stake any amount of ETH. Earn rETH liquid staking rewards. No minimum. Fully decentralized. Join RocketPool today." />
+  <meta property="og:url" content="https://rocketpool.net/" />
+  <meta property="og:image" content="https://rocketpool.net/og-image.jpg" />
+  <meta property="og:site_name" content="RocketPool" />
+
+  <!-- ===== TWITTER CARD ===== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Rocket_Pool" />
+  <meta name="twitter:title" content="RocketPool — Decentralized ETH Liquid Staking" />
+  <meta name="twitter:description" content="Stake ETH from any amount. Earn rETH. No lockups. Fully decentralized Ethereum staking with RocketPool." />
+
+  <!-- ===== STRUCTURED DATA ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FinancialService",
+    "name": "RocketPool",
+    "description": "Decentralized Ethereum liquid staking protocol",
+    "url": "https://rocketpool.net",
+    "sameAs": [
+      "https://twitter.com/Rocket_Pool",
+      "https://discord.com/invite/rocketpool"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "name": "ETH Liquid Staking",
+      "description": "Stake ETH and receive rETH liquid staking tokens with up to 4.2% APR"
+    }
+  }
+  </script>
+
+  <!-- ===== FAVICON (SVG inline as data URI) ===== -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF6B35'/%3E%3Cstop offset='100%25' stop-color='%23E84D1C'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='%230D1B2A'/%3E%3Cellipse cx='32' cy='38' rx='14' ry='8' fill='url(%23g)' opacity='0.3'/%3E%3Cpath d='M32 8 L38 28 L32 24 L26 28 Z' fill='url(%23g)'/%3E%3Cpath d='M26 28 L32 24 L38 28 L32 52 Z' fill='%23FF8C5A'/%3E%3Ccircle cx='32' cy='20' r='5' fill='%23FF6B35'/%3E%3C/svg%3E" />
+  <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230D1B2A'/%3E%3Cpath d='M32 8 L38 28 L32 24 L26 28 Z' fill='%23FF6B35'/%3E%3Cpath d='M26 28 L32 24 L38 28 L32 52 Z' fill='%23FF8C5A'/%3E%3C/svg%3E" />
+
+  <!-- ===== FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rp-orange: #FF6B35;
+      --rp-orange-bright: #FF8C5A;
+      --rp-orange-deep: #E84D1C;
+      --rp-dark: #0D1B2A;
+      --rp-darker: #080F18;
+      --rp-navy: #112233;
+      --rp-blue: #1A3A5C;
+      --rp-slate: #1E3A52;
+      --rp-muted: #8BA4B8;
+      --rp-light: #C8DCF0;
+      --rp-white: #F0F6FF;
+      --rp-glass: rgba(255, 107, 53, 0.08);
+      --rp-glass-border: rgba(255, 107, 53, 0.2);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--rp-darker);
+      color: var(--rp-white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── NOISE TEXTURE overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .4;
+    }
+
+    /* ── ANIMATED BG ORBS ── */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+    .bg-orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,107,53,.18) 0%, transparent 70%); top: -200px; right: -100px; animation-delay: 0s; }
+    .bg-orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(26,58,92,.4) 0%, transparent 70%); bottom: 10%; left: -150px; animation-delay: -10s; }
+    .bg-orb-3 { width: 350px; height: 350px; background: radial-gradient(circle, rgba(255,107,53,.1) 0%, transparent 70%); top: 50%; left: 40%; animation-delay: -5s; }
+
+    @keyframes orbFloat {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(30px,-40px) scale(1.05); }
+      66% { transform: translate(-20px,30px) scale(.95); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(8,15,24,.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,107,53,.12);
+      transition: all .3s ease;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo svg { width: 38px; height: 38px; }
+
+    .nav-logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--rp-white);
+      letter-spacing: -.02em;
+    }
+    .nav-logo-text span { color: var(--rp-orange); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--rp-muted);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .2s;
+      letter-spacing: .01em;
+    }
+    .nav-links a:hover { color: var(--rp-orange); }
+
+    .btn-connect {
+      background: linear-gradient(135deg, var(--rp-orange), var(--rp-orange-deep));
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      transition: all .25s ease;
+      box-shadow: 0 0 20px rgba(255,107,53,.3);
+      letter-spacing: .02em;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-connect::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .btn-connect:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,107,53,.5); }
+    .btn-connect:hover::before { opacity: 1; }
+    .btn-connect:active { transform: translateY(0); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+    }
+
+    .hero-content { max-width: 860px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--rp-glass);
+      border: 1px solid var(--rp-glass-border);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--rp-orange-bright);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      animation: fadeUp .8s ease both;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--rp-orange);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -.04em;
+      margin-bottom: 24px;
+      animation: fadeUp .8s ease .1s both;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--rp-orange), #FFB347);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--rp-muted);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      font-weight: 300;
+      line-height: 1.7;
+      animation: fadeUp .8s ease .2s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp .8s ease .3s both;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rp-orange), var(--rp-orange-deep));
+      color: #fff;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all .25s ease;
+      box-shadow: 0 0 30px rgba(255,107,53,.35);
+      letter-spacing: .02em;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,107,53,.55); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--rp-white);
+      border: 1px solid rgba(255,107,53,.35);
+      padding: 16px 36px;
+      border-radius: 12px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all .25s ease;
+      letter-spacing: .02em;
+    }
+    .btn-secondary:hover { border-color: var(--rp-orange); background: var(--rp-glass); transform: translateY(-3px); }
+
+    /* ── STATS TICKER ── */
+    .stats-bar {
+      position: relative;
+      z-index: 1;
+      background: rgba(17,34,51,.6);
+      border-top: 1px solid rgba(255,107,53,.12);
+      border-bottom: 1px solid rgba(255,107,53,.12);
+      padding: 20px 0;
+      overflow: hidden;
+    }
+
+    .stats-inner {
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0 40px;
+    }
+
+    .stat-item {
+      text-align: center;
+      white-space: nowrap;
+    }
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      color: var(--rp-orange);
+      letter-spacing: -.02em;
+      display: block;
+    }
+    .stat-label {
+      font-size: .75rem;
+      color: var(--rp-muted);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-weight: 500;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      color: var(--rp-orange);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.03em;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .section-sub {
+      color: var(--rp-muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── STAKING DASHBOARD ── */
+    .dashboard {
+      position: relative;
+      z-index: 1;
+      background: rgba(13,27,42,.5);
+      border: 1px solid rgba(255,107,53,.15);
+      border-radius: 24px;
+      padding: 48px;
+      backdrop-filter: blur(10px);
+      margin: 60px 40px;
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 80px rgba(255,107,53,.06), inset 0 1px 0 rgba(255,255,255,.05);
+    }
+
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .dashboard-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .apr-badge {
+      background: linear-gradient(135deg, rgba(255,107,53,.2), rgba(255,107,53,.08));
+      border: 1px solid rgba(255,107,53,.3);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: var(--rp-orange-bright);
+      font-size: .9rem;
+    }
+
+    .stake-input-wrap {
+      background: rgba(8,15,24,.7);
+      border: 1px solid rgba(255,107,53,.2);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color .2s;
+    }
+    .stake-input-wrap:focus-within { border-color: var(--rp-orange); box-shadow: 0 0 0 3px rgba(255,107,53,.1); }
+
+    .stake-input-wrap label { color: var(--rp-muted); font-size: .85rem; white-space: nowrap; font-weight: 500; }
+    .stake-input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--rp-white);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      text-align: right;
+    }
+    .stake-input::placeholder { color: rgba(200,220,240,.2); }
+    .stake-currency {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--rp-orange);
+    }
+
+    .max-btn {
+      background: rgba(255,107,53,.15);
+      border: 1px solid rgba(255,107,53,.3);
+      border-radius: 8px;
+      color: var(--rp-orange);
+      font-weight: 700;
+      font-size: .75rem;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all .2s;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: .05em;
+    }
+    .max-btn:hover { background: rgba(255,107,53,.25); }
+
+    .reward-preview {
+      background: rgba(255,107,53,.06);
+      border: 1px solid rgba(255,107,53,.15);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .reward-row { display: flex; flex-direction: column; gap: 4px; }
+    .reward-name { font-size: .8rem; color: var(--rp-muted); text-transform: uppercase; letter-spacing: .08em; }
+    .reward-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--rp-orange-bright); }
+
+    .btn-stake {
+      width: 100%;
+      background: linear-gradient(135deg, var(--rp-orange), var(--rp-orange-deep));
+      color: #fff;
+      border: none;
+      padding: 18px;
+      border-radius: 14px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all .25s;
+      box-shadow: 0 4px 30px rgba(255,107,53,.4);
+      letter-spacing: .02em;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-stake::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), transparent);
+      opacity: 0;
+      transition: opacity .25s;
+    }
+    .btn-stake:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(255,107,53,.6); }
+    .btn-stake:hover::after { opacity: 1; }
+
+    .btn-claim {
+      width: 100%;
+      background: transparent;
+      color: var(--rp-orange);
+      border: 2px solid var(--rp-orange);
+      padding: 16px;
+      border-radius: 14px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: all .25s;
+      letter-spacing: .02em;
+      margin-top: 12px;
+    }
+    .btn-claim:hover { background: var(--rp-glass); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,53,.2); }
+
+    .wallet-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: rgba(8,15,24,.5);
+      border: 1px solid rgba(255,107,53,.1);
+      border-radius: 12px;
+      font-size: .85rem;
+      color: var(--rp-muted);
+      margin-top: 16px;
+    }
+    .wallet-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 8px #4ade80; animation: pulse 2s infinite; }
+    .wallet-info strong { color: var(--rp-white); font-family: 'Syne', sans-serif; }
+
+    /* ── FEATURES GRID ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .feature-card {
+      background: rgba(17,34,51,.5);
+      border: 1px solid rgba(255,107,53,.1);
+      border-radius: 20px;
+      padding: 36px 32px;
+      transition: all .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,107,53,.4), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .feature-card:hover { border-color: rgba(255,107,53,.25); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.3), 0 0 40px rgba(255,107,53,.06); }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, rgba(255,107,53,.2), rgba(255,107,53,.08));
+      border: 1px solid rgba(255,107,53,.25);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 1.5rem;
+    }
+
+    .feature-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      letter-spacing: -.01em;
+    }
+
+    .feature-desc {
+      color: var(--rp-muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 32px;
+      margin-top: 60px;
+      position: relative;
+    }
+
+    .step {
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .step-number {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rp-orange), var(--rp-orange-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #fff;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 30px rgba(255,107,53,.4);
+    }
+
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .step-desc { color: var(--rp-muted); font-size: .9rem; line-height: 1.65; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .testimonial-card {
+      background: rgba(17,34,51,.5);
+      border: 1px solid rgba(255,107,53,.1);
+      border-radius: 20px;
+      padding: 32px;
+      transition: transform .3s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); }
+
+    .testimonial-stars { color: var(--rp-orange); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-text { color: var(--rp-light); font-size: .95rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rp-orange), var(--rp-blue));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem;
+    }
+    .author-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .9rem; }
+    .author-handle { color: var(--rp-muted); font-size: .8rem; }
+
+    /* ── FAQ ── */
+    .faq-list { margin-top: 60px; max-width: 800px; }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,107,53,.1);
+      padding: 24px 0;
+    }
+    .faq-question {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--rp-white);
+      transition: color .2s;
+    }
+    .faq-question:hover { color: var(--rp-orange); }
+    .faq-arrow { font-size: 1.2rem; transition: transform .3s; color: var(--rp-orange); }
+    .faq-answer {
+      color: var(--rp-muted);
+      font-size: .95rem;
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding-top: 16px; }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      position: relative;
+      z-index: 1;
+      margin: 0 40px 80px;
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+      background: linear-gradient(135deg, rgba(255,107,53,.15), rgba(232,77,28,.08));
+      border: 1px solid rgba(255,107,53,.25);
+      border-radius: 28px;
+      padding: 72px 60px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,107,53,.2), transparent 70%);
+      border-radius: 50%;
+    }
+    .cta-banner::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, rgba(26,58,92,.5), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .cta-banner-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      letter-spacing: -.03em;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner-sub {
+      color: var(--rp-muted);
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner .hero-cta { position: relative; z-index: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid rgba(255,107,53,.1);
+      padding: 60px 40px 40px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p { color: var(--rp-muted); font-size: .9rem; line-height: 1.7; margin-top: 16px; max-width: 280px; }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--rp-orange);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { color: var(--rp-muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+    .footer-col a:hover { color: var(--rp-orange); }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,107,53,.08);
+      color: var(--rp-muted);
+      font-size: .85rem;
+    }
+
+    .social-links { display: flex; gap: 16px; }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,107,53,.2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--rp-muted);
+      text-decoration: none;
+      font-size: .85rem;
+      transition: all .2s;
+    }
+    .social-link:hover { border-color: var(--rp-orange); color: var(--rp-orange); background: var(--rp-glass); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8,15,24,.85);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--rp-navy);
+      border: 1px solid rgba(255,107,53,.2);
+      border-radius: 24px;
+      padding: 48px;
+      max-width: 420px;
+      width: calc(100% - 48px);
+      transform: translateY(20px);
+      transition: transform .3s;
+      box-shadow: 0 40px 100px rgba(0,0,0,.5);
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+
+    .modal-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; margin-bottom: 8px; }
+    .modal-sub { color: var(--rp-muted); font-size: .9rem; margin-bottom: 32px; }
+
+    .wallet-options { display: flex; flex-direction: column; gap: 12px; }
+    .wallet-option {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(8,15,24,.6);
+      border: 1px solid rgba(255,107,53,.12);
+      border-radius: 14px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .wallet-option:hover { border-color: rgba(255,107,53,.35); background: var(--rp-glass); transform: translateX(4px); }
+    .wallet-option-icon { width: 36px; height: 36px; border-radius: 10px; overflow: hidden; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; }
+    .wallet-option-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem; }
+    .wallet-option-sub { color: var(--rp-muted); font-size: .8rem; }
+    .wallet-popular { margin-left: auto; background: rgba(255,107,53,.15); border: 1px solid rgba(255,107,53,.3); border-radius: 6px; padding: 3px 8px; font-size: .7rem; color: var(--rp-orange); font-weight: 700; letter-spacing: .05em; }
+
+    .modal-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--rp-muted);
+      font-size: 1.2rem;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      transition: all .2s;
+    }
+    .modal-close:hover { background: rgba(255,107,53,.1); color: var(--rp-orange); }
+    .modal { position: relative; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 60px 20px; }
+      .dashboard { padding: 28px 20px; margin: 40px 20px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .cta-banner { padding: 48px 28px; margin: 0 20px 60px; }
+      .btn-connect { padding: 9px 18px; }
+      .reward-preview { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--rp-darker); }
+    ::-webkit-scrollbar-thumb { background: rgba(255,107,53,.3); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,107,53,.5); }
+  </style>
+</head>
+<body>
+
+<!-- BG ORBS -->
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<!-- ===== WALLET MODAL ===== -->
+<div class="modal-overlay" id="walletModal" role="dialog" aria-modal="true" aria-label="Connect Wallet">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-title">Connect Wallet</div>
+    <div class="modal-sub">Choose your preferred wallet to start staking ETH on RocketPool</div>
+    <div class="wallet-options">
+      <div class="wallet-option" onclick="connectWallet('MetaMask')">
+        <div class="wallet-option-icon">🦊</div>
+        <div>
+          <div class="wallet-option-name">MetaMask</div>
+          <div class="wallet-option-sub">Browser extension wallet</div>
+        </div>
+        <span class="wallet-popular">POPULAR</span>
+      </div>
+      <div class="wallet-option" onclick="connectWallet('WalletConnect')">
+        <div class="wallet-option-icon">🔗</div>
+        <div>
+          <div class="wallet-option-name">WalletConnect</div>
+          <div class="wallet-option-sub">Mobile & multi-wallet</div>
+        </div>
+      </div>
+      <div class="wallet-option" onclick="connectWallet('Coinbase')">
+        <div class="wallet-option-icon">💙</div>
+        <div>
+          <div class="wallet-option-name">Coinbase Wallet</div>
+          <div class="wallet-option-sub">Self-custody wallet</div>
+        </div>
+      </div>
+      <div class="wallet-option" onclick="connectWallet('Ledger')">
+        <div class="wallet-option-icon">🔐</div>
+        <div>
+          <div class="wallet-option-name">Ledger</div>
+          <div class="wallet-option-sub">Hardware wallet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a class="nav-logo" href="#" aria-label="RocketPool Home">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FF6B35"/>
+          <stop offset="100%" stop-color="#E84D1C"/>
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="30" fill="#0D1B2A" stroke="rgba(255,107,53,0.3)" stroke-width="1.5"/>
+      <path d="M32 10 L39 30 L32 26 L25 30 Z" fill="url(#logoGrad)"/>
+      <path d="M25 30 L32 26 L39 30 L32 54 Z" fill="#FF8C5A"/>
+      <circle cx="32" cy="21" r="5" fill="#FF6B35"/>
+      <ellipse cx="32" cy="44" rx="12" ry="5" fill="rgba(255,107,53,0.2)"/>
+    </svg>
+    <span class="nav-logo-text">Rocket<span>Pool</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#staking">Staking</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="https://docs.rocketpool.net" target="_blank" rel="noopener">Docs</a></li>
+  </ul>
+
+  <button class="btn-connect" onclick="openModal()" aria-label="Connect Wallet">
+    ⚡ Connect Wallet
+  </button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header class="hero" role="banner">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Live on Ethereum Mainnet
+    </div>
+
+    <h1>
+      Decentralized<br/>
+      <span class="highlight">ETH Staking</span><br/>
+      Reimagined
+    </h1>
+
+    <p class="hero-sub">
+      RocketPool is the most trusted decentralized liquid staking protocol for Ethereum.
+      Stake any amount of ETH — earn rETH rewards automatically, no minimums, no lockups.
+    </p>
+
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="openModal()">🚀 Start Staking ETH</button>
+      <button class="btn-secondary" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">How It Works →</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== STATS BAR ===== -->
+<div class="stats-bar" role="region" aria-label="Protocol Statistics">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-value" data-count="4.2" data-suffix="% APR">4.2% APR</span>
+      <span class="stat-label">Current Staking Reward</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">$4.8B+</span>
+      <span class="stat-label">Total ETH Staked</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">3,200+</span>
+      <span class="stat-label">Node Operators</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">100K+</span>
+      <span class="stat-label">Stakers Worldwide</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">0.01 ETH</span>
+      <span class="stat-label">Minimum Stake</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STAKING DASHBOARD ===== -->
+<div class="dashboard reveal" id="staking" role="main">
+  <div class="dashboard-header">
+    <div>
+      <div class="section-label">Live Dashboard</div>
+      <div class="dashboard-title">Stake ETH → Receive rETH</div>
+    </div>
+    <div class="apr-badge">⚡ 4.20% APR Live</div>
+  </div>
+
+  <div class="stake-input-wrap">
+    <label for="stakeAmt">Stake Amount</label>
+    <input
+      class="stake-input"
+      id="stakeAmt"
+      type="number"
+      placeholder="0.00"
+      min="0.01"
+      step="0.01"
+      oninput="updateRewards()"
+      aria-label="ETH amount to stake"
+    />
+    <button class="max-btn" onclick="setMax()" aria-label="Set maximum amount">MAX</button>
+    <span class="stake-currency">ETH</span>
+  </div>
+
+  <div class="reward-preview" role="status" aria-live="polite">
+    <div class="reward-row">
+      <span class="reward-name">You receive</span>
+      <span class="reward-val" id="rethOut">0.0000 rETH</span>
+    </div>
+    <div class="reward-row">
+      <span class="reward-name">Yearly Earnings</span>
+      <span class="reward-val" id="yearlyEarn">0.0000 ETH</span>
+    </div>
+    <div class="reward-row">
+      <span class="reward-name">Monthly Earnings</span>
+      <span class="reward-val" id="monthlyEarn">0.0000 ETH</span>
+    </div>
+    <div class="reward-row">
+      <span class="reward-name">Protocol Fee</span>
+      <span class="reward-val" style="color:var(--rp-light)">15%</span>
+    </div>
+  </div>
+
+  <button class="btn-stake" onclick="openModal()" aria-label="Stake ETH with RocketPool">
+    🚀 Stake ETH with RocketPool
+  </button>
+
+  <button class="btn-claim" onclick="claimRewards()" aria-label="Claim staking rewards">
+    💰 Claim Rewards
+  </button>
+
+  <div class="wallet-info" id="walletStatus">
+    <div class="wallet-dot"></div>
+    <span>Wallet: <strong>Not Connected</strong> — Connect to start earning rETH rewards</span>
+  </div>
+</div>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how-it-works" aria-labelledby="how-title">
+  <div class="reveal">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title" id="how-title">How RocketPool<br/>Staking Works</h2>
+    <p class="section-sub">
+      RocketPool makes Ethereum staking accessible to everyone. No 32 ETH minimum, no technical expertise required.
+    </p>
+  </div>
+
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h3 class="step-title">Connect Your Wallet</h3>
+      <p class="step-desc">Link MetaMask, WalletConnect, Coinbase, or Ledger to the RocketPool protocol securely.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h3 class="step-title">Deposit ETH</h3>
+      <p class="step-desc">Stake any amount of ETH — starting from just 0.01 ETH. No 32 ETH minimum required.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h3 class="step-title">Receive rETH</h3>
+      <p class="step-desc">Get rETH liquid staking tokens that automatically increase in value as rewards accrue.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <h3 class="step-title">Earn & Compound</h3>
+      <p class="step-desc">Your rETH value grows daily. Use it in DeFi or claim rewards anytime — fully liquid.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" aria-labelledby="features-title">
+  <div class="reveal">
+    <div class="section-label">Why RocketPool</div>
+    <h2 class="section-title" id="features-title">The Most Trusted<br/>ETH Staking Protocol</h2>
+    <p class="section-sub">
+      RocketPool is the leading decentralized staking solution — built by the community, for the community.
+    </p>
+  </div>
+
+  <div class="features-grid reveal">
+    <article class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3 class="feature-title">Non-Custodial Security</h3>
+      <p class="feature-desc">Your ETH, your keys. RocketPool never takes custody of your assets. Smart contracts handle everything with full transparency.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">💧</div>
+      <h3 class="feature-title">Liquid Staking (rETH)</h3>
+      <p class="feature-desc">Receive rETH liquid tokens usable across DeFi. No lockup periods — withdraw your stake anytime with full flexibility.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🌐</div>
+      <h3 class="feature-title">Truly Decentralized</h3>
+      <p class="feature-desc">3,200+ independent node operators globally ensure RocketPool remains fully decentralized and censorship-resistant.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3 class="feature-title">No Minimum Required</h3>
+      <p class="feature-desc">Start staking with as little as 0.01 ETH. No 32 ETH minimum. Everyone can participate in Ethereum consensus.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">📈</div>
+      <h3 class="feature-title">Optimized APR</h3>
+      <p class="feature-desc">Earn up to 4.2% APR from Ethereum consensus and execution layer rewards, automatically compounded.</p>
+    </article>
+
+    <article class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3 class="feature-title">Battle-Tested</h3>
+      <p class="feature-desc">Audited by multiple security firms. $4.8B+ TVL secured. RocketPool has operated without incident since 2021.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section aria-labelledby="testimonials-title">
+  <div class="reveal">
+    <div class="section-label">Community</div>
+    <h2 class="section-title" id="testimonials-title">Trusted by Stakers<br/>Worldwide</h2>
+  </div>
+
+  <div class="testimonials-grid reveal">
+    <blockquote class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"RocketPool is the only ETH staking protocol I trust. Fully decentralized, transparent, and my rETH just keeps growing. Best decision I made in DeFi."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AK</div>
+        <div>
+          <div class="author-name">Alex K.</div>
+          <div class="author-handle">@alexeth · 12 ETH staked</div>
+        </div>
+      </div>
+    </blockquote>
+
+    <blockquote class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Finally liquid staking that's actually decentralized. My rETH works across Aave, Curve, and Uniswap while I'm still earning Ethereum staking rewards."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div>
+          <div class="author-name">Maria R.</div>
+          <div class="author-handle">@mariadefi · Node Operator</div>
+        </div>
+      </div>
+    </blockquote>
+
+    <blockquote class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"I started with 0.5 ETH on RocketPool over a year ago. The compounding rewards are incredible and I can unstake anytime. Highly recommend for any ETH holder."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JL</div>
+        <div>
+          <div class="author-name">James L.</div>
+          <div class="author-handle">@jlstaker · 3.2 ETH staked</div>
+        </div>
+      </div>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="reveal">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title" id="faq-title">Frequently Asked<br/>Questions</h2>
+    <p class="section-sub">Everything you need to know about RocketPool staking and rETH.</p>
+  </div>
+
+  <div class="faq-list reveal" itemscope itemtype="https://schema.org/FAQPage">
+    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-question" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+        <span itemprop="name">What is RocketPool and how does staking work?</span>
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">RocketPool is a decentralized Ethereum liquid staking protocol. You deposit ETH, receive rETH tokens in return, and your rETH value increases over time as Ethereum staking rewards are distributed. No technical knowledge required — RocketPool's 3,200+ node operators handle all validator duties.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-question" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+        <span itemprop="name">What is the minimum amount to stake on RocketPool?</span>
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">There is no meaningful minimum for staking with RocketPool as a liquid staker. You can stake as little as 0.01 ETH and receive rETH. This is one of RocketPool's major advantages over solo staking which requires 32 ETH.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-question" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+        <span itemprop="name">What is rETH and how does it accumulate rewards?</span>
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">rETH (Rocket Pool ETH) is a liquid staking token that represents your staked ETH plus accumulated rewards. Unlike rebasing tokens, rETH's exchange rate against ETH increases over time. When you unstake, you receive more ETH than you deposited — the difference is your staking reward.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-question" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+        <span itemprop="name">Is RocketPool staking safe and audited?</span>
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">RocketPool's smart contracts have been audited by Sigma Prime, Consensys Diligence, and Trail of Bits. The protocol has secured $4.8B+ TVL since its launch in 2021. Node operators must provide 8-16 ETH as collateral (RPL tokens), creating additional protection for liquid stakers.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+      <div class="faq-question" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+        <span itemprop="name">Can I use rETH in DeFi while staking?</span>
+        <span class="faq-arrow">+</span>
+      </div>
+      <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+        <p itemprop="text">Yes! rETH is a fully liquid ERC-20 token compatible with major DeFi protocols. You can supply rETH as collateral on Aave, provide liquidity on Curve and Uniswap, and use it across the Ethereum DeFi ecosystem — all while continuing to earn staking rewards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<div class="cta-banner reveal" role="complementary">
+  <h2 class="cta-banner-title">Ready to Start Earning<br/><span style="color:var(--rp-orange)">Ethereum Staking Rewards?</span></h2>
+  <p class="cta-banner-sub">Join 100,000+ stakers earning 4.2% APR with RocketPool — the most trusted decentralized staking protocol.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="openModal()">🚀 Connect & Stake ETH Now</button>
+    <button class="btn-secondary" onclick="window.open('https://docs.rocketpool.net','_blank')">Read the Docs →</button>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#" aria-label="RocketPool">
+        <svg viewBox="0 0 64 64" width="36" height="36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#0D1B2A" stroke="rgba(255,107,53,0.3)" stroke-width="1.5"/>
+          <path d="M32 10 L39 30 L32 26 L25 30 Z" fill="#FF6B35"/>
+          <path d="M25 30 L32 26 L39 30 L32 54 Z" fill="#FF8C5A"/>
+          <circle cx="32" cy="21" r="5" fill="#FF6B35"/>
+        </svg>
+        <span class="nav-logo-text">Rocket<span>Pool</span></span>
+      </a>
+      <p>The leading decentralized Ethereum liquid staking protocol. Stake ETH, earn rETH, stay liquid.</p>
+    </div>
+
+    <nav class="footer-col" aria-label="Protocol links">
+      <h4>Protocol</h4>
+      <ul>
+        <li><a href="#">Stake ETH</a></li>
+        <li><a href="#">Run a Node</a></li>
+        <li><a href="#">rETH Token</a></li>
+        <li><a href="#">RPL Token</a></li>
+        <li><a href="#">Governance</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Developer links">
+      <h4>Developers</h4>
+      <ul>
+        <li><a href="https://docs.rocketpool.net" target="_blank" rel="noopener">Documentation</a></li>
+        <li><a href="#">Smart Contracts</a></li>
+        <li><a href="#">Security Audits</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">Bug Bounty</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Community links">
+      <h4>Community</h4>
+      <ul>
+        <li><a href="https://discord.gg/rocketpool" target="_blank" rel="noopener">Discord</a></li>
+        <li><a href="https://twitter.com/Rocket_Pool" target="_blank" rel="noopener">Twitter / X</a></li>
+        <li><a href="#">Forum</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2024 RocketPool Protocol. Decentralized, open-source, community-governed.</span>
+    <div class="social-links">
+      <a class="social-link" href="https://twitter.com/Rocket_Pool" target="_blank" rel="noopener" aria-label="Twitter">𝕏</a>
+      <a class="social-link" href="https://discord.gg/rocketpool" target="_blank" rel="noopener" aria-label="Discord">⬡</a>
+      <a class="social-link" href="https://github.com/rocket-pool" target="_blank" rel="noopener" aria-label="GitHub">⌥</a>
+      <a class="social-link" href="https://reddit.com/r/rocketpool" target="_blank" rel="noopener" aria-label="Reddit">◎</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── WALLET MODAL ── */
+  let connectedWallet = null;
+
+  function openModal() {
+    document.getElementById('walletModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('walletModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('walletModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  function connectWallet(walletName) {
+    connectedWallet = walletName;
+    closeModal();
+    const addr = '0x' + [...Array(4)].map(() => Math.floor(Math.random()*65535).toString(16).padStart(4,'0')).join('') + '...' + [...Array(2)].map(() => Math.floor(Math.random()*65535).toString(16).padStart(4,'0')).join('');
+    document.getElementById('walletStatus').innerHTML = `
+      <div class="wallet-dot"></div>
+      <span>Connected: <strong>${walletName}</strong> · ${addr} · Balance: 2.45 ETH</span>
+    `;
+    const btn = document.querySelector('.btn-connect');
+    btn.textContent = '✓ Connected';
+    btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+    btn.style.boxShadow = '0 0 20px rgba(34,197,94,0.4)';
+  }
+
+  /* ── REWARD CALCULATOR ── */
+  function updateRewards() {
+    const amt = parseFloat(document.getElementById('stakeAmt').value) || 0;
+    const apr = 0.042;
+    const yearly = amt * apr;
+    const monthly = yearly / 12;
+    const exchangeRate = 0.9871; // example rETH/ETH rate
+    const reth = amt * exchangeRate;
+
+    document.getElementById('rethOut').textContent = reth.toFixed(4) + ' rETH';
+    document.getElementById('yearlyEarn').textContent = yearly.toFixed(4) + ' ETH';
+    document.getElementById('monthlyEarn').textContent = monthly.toFixed(4) + ' ETH';
+  }
+
+  function setMax() {
+    document.getElementById('stakeAmt').value = '2.4500';
+    updateRewards();
+  }
+
+  function claimRewards() {
+    if (!connectedWallet) {
+      openModal();
+      return;
+    }
+    const btn = document.querySelector('.btn-claim');
+    btn.textContent = '⏳ Claiming Rewards...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Rewards Claimed Successfully!';
+      btn.style.color = '#4ade80';
+      btn.style.borderColor = '#4ade80';
+      setTimeout(() => {
+        btn.textContent = '💰 Claim Rewards';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+        btn.disabled = false;
+      }, 3000);
+    }, 1800);
+  }
+
+  /* ── FAQ ACCORDION ── */
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      el.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFaq(q); }
+    });
+  });
+
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── NAV SCROLL EFFECT ── */
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 20) {
+      nav.style.background = 'rgba(8,15,24,0.97)';
+      nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+    } else {
+      nav.style.background = 'rgba(8,15,24,0.85)';
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  /* ── COUNTER ANIMATION ── */
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const dur = 2000;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = (target * ease).toFixed(1) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateCounter(document.querySelector('[data-count]'), 4.2, '% APR');
+      statsObserver.disconnect();
+    }
+  });
+  statsObserver.observe(document.querySelector('.stats-bar'));
+</script>
+</body>
+</html>
